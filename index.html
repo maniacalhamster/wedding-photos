@@ -38,7 +38,7 @@
           background:var(--btn-bg); color:var(--btn-fg); text-decoration:none; font-size:1.15rem; }
   .btn:hover { filter:brightness(.92); }
   /* Portrait screens stack (title, invite, QR, button) so the text column never gets squeezed */
-  @media (max-width:640px), (max-aspect-ratio:1/1) {
+  @media (max-width:640px), (max-aspect-ratio:6/5) {
     .row, .event.flip .row { flex-direction:column; min-height:560px; }
     .link { display:contents; }
     .link h2 { order:-1; padding:3svh 16px 2svh; font-size:2rem; }
