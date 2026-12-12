@@ -20,14 +20,12 @@
          border-radius:10px; color:#a07c80; font-family:sans-serif; font-size:.9rem; background:#fdf3f4; }
   .photo { aspect-ratio:4/3; }
   .link { display:flex; flex-direction:column; align-items:center; gap:16px; }
-  .qr { width:min(180px,60%); aspect-ratio:1; }
   .btn { display:block; width:100%; text-align:center; padding:16px; border-radius:10px;
           background:var(--wine); color:#fff; text-decoration:none; font-size:1.1rem; }
   .btn:hover { background:#5a000f; }
   @media (max-width:640px) {
     .event { grid-template-columns:1fr; }
     .event.flip .pic { order:0; }
-    .qr { display:none; }  /* guests are already on their phone */
   }
 </style>
 </head>
@@ -44,7 +42,6 @@
     </div>
     <div class="link">
       <a class="btn" href="#event-a">Upload photos for Event A</a>
-      <div class="ph qr">QR placeholder</div>
     </div>
   </section>
   <section class="event flip">
@@ -54,7 +51,6 @@
     </div>
     <div class="link">
       <a class="btn" href="#event-b">Upload photos for Event B</a>
-      <div class="ph qr">QR placeholder</div>
     </div>
   </section>
   <section class="event">
@@ -64,7 +60,6 @@
     </div>
     <div class="link">
       <a class="btn" href="#event-c">Upload photos for Event C</a>
-      <div class="ph qr">QR placeholder</div>
     </div>
   </section>
   <section class="event flip">
@@ -74,7 +69,6 @@
     </div>
     <div class="link">
       <a class="btn" href="#event-d">Upload photos for Event D</a>
-      <div class="ph qr">QR placeholder</div>
     </div>
   </section>
 </main>
