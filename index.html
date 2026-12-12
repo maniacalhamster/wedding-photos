@@ -31,6 +31,10 @@
   .event.flip .row { flex-direction:row-reverse; }
   .pic { flex:none; height:100%; max-width:58%; }
   .photo { display:block; height:100%; width:auto; max-width:100%; object-fit:cover; }
+  .pic { overflow:hidden; }
+  /* hide the top 20% of these covers: show the bottom 80%, still filling the row height */
+  .photo.crop-top { height:125%; transform:translateY(-20%); }
+  .photo.crop-top-40 { height:166.667%; transform:translateY(-40%); }  /* Walima: hide the top 40% */
   .link { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
           gap:8px; text-align:center; padding:2vh 24px; }
   .cta { display:flex; flex-direction:column; align-items:center; gap:10px; width:100%; }
@@ -66,7 +70,7 @@
   <section class="event mehndi">
     <div class="row">
       <div class="pic">
-        <img class="photo" src="https://lh3.googleusercontent.com/pw/AP1GczPSBpikOjfMoBV5B12jdUjlWl2IDgWHLxr_IeiYSpV6YSJNITylv0Scq2FWy4V-6f9e-MhGSHSqSb-UXCS9OyigejVoqef_hZaJXvg59CRvoOS8gtZI8gP_bOiBH9IRpFRxg75XossKzGcvYDAOXllD=w1163-h1380-s-no-gm" alt="Mehndi album cover" loading="lazy" referrerpolicy="no-referrer">
+        <img class="photo crop-top" src="https://lh3.googleusercontent.com/pw/AP1GczPSBpikOjfMoBV5B12jdUjlWl2IDgWHLxr_IeiYSpV6YSJNITylv0Scq2FWy4V-6f9e-MhGSHSqSb-UXCS9OyigejVoqef_hZaJXvg59CRvoOS8gtZI8gP_bOiBH9IRpFRxg75XossKzGcvYDAOXllD=w1163-h1380-s-no-gm" alt="Mehndi album cover" loading="lazy" referrerpolicy="no-referrer">
       </div>
       <div class="link">
         <h2>Mehndi<span class="ph-word"> Photos</span></h2>
@@ -94,7 +98,7 @@
   <section class="event nikkah">
     <div class="row">
       <div class="pic">
-        <img class="photo" src="https://lh3.googleusercontent.com/pw/AP1GczNzk2zIB-cOeEPy-XaKrtS60ny4IcSEJ3yuobkwU2QP9Xpjfdrmj_aqItVaryn-4uFJ6hCjO9DKCCNYvR2QQLFmtvkWQ7TlS9Lwb9HdaHrk5915f-eE5uvjGenaKz5_4Jo8P3DHKLqW-bm1VO2AoPg=w1040-h1556-s-no-gm" alt="Nikkah album cover" loading="lazy" referrerpolicy="no-referrer">
+        <img class="photo crop-top" src="https://lh3.googleusercontent.com/pw/AP1GczNzk2zIB-cOeEPy-XaKrtS60ny4IcSEJ3yuobkwU2QP9Xpjfdrmj_aqItVaryn-4uFJ6hCjO9DKCCNYvR2QQLFmtvkWQ7TlS9Lwb9HdaHrk5915f-eE5uvjGenaKz5_4Jo8P3DHKLqW-bm1VO2AoPg=w1040-h1556-s-no-gm" alt="Nikkah album cover" loading="lazy" referrerpolicy="no-referrer">
       </div>
       <div class="link">
         <h2>Nikkah<span class="ph-word"> Photos</span></h2>
@@ -108,7 +112,7 @@
   <section class="event walima flip">
     <div class="row">
       <div class="pic">
-        <img class="photo" src="https://lh3.googleusercontent.com/pw/AP1GczOZEBsnrUJtZfMZivXuRjKG49wj0EP8z2QeReBqIslFTaFVsvohYmcaPdsdtX-QD1UYdlpp7CsKAu_QHqQe73TJWJri-zuv7rWK2Rmo0mGjq-xjzj_ObST16_iAlryF99BjYppggkQJLJmA6zYnX-RN=w616-h1556-s-no-gm" alt="Walima album cover" loading="lazy" referrerpolicy="no-referrer">
+        <img class="photo crop-top-40" src="https://lh3.googleusercontent.com/pw/AP1GczOZEBsnrUJtZfMZivXuRjKG49wj0EP8z2QeReBqIslFTaFVsvohYmcaPdsdtX-QD1UYdlpp7CsKAu_QHqQe73TJWJri-zuv7rWK2Rmo0mGjq-xjzj_ObST16_iAlryF99BjYppggkQJLJmA6zYnX-RN=w616-h1556-s-no-gm" alt="Walima album cover" loading="lazy" referrerpolicy="no-referrer">
       </div>
       <div class="link">
         <h2>Walima<span class="ph-word"> Photos</span></h2>
