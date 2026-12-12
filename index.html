@@ -5,26 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akiva and Hamza's Wedding Photos 2026</title>
 <style>
-  :root { --wine:#760014; --bg:#fffaf8; --ink:#2b1a1c; }
+  :root { --wine:#760014; --ink:#2b1a1c; --gold:#f2c66d; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif; }
-  header { text-align:center; padding:40px 20px 24px; }
+  body { margin:0; background:#fffaf8; color:var(--ink); font-family:Georgia,"Times New Roman",serif; }
+  header { text-align:center; padding:40px 20px 32px; }
   h1 { margin:0; color:var(--wine); font-weight:normal; font-size:clamp(1.8rem,5vw,2.8rem); }
-  header p { margin:10px 0 0; color:#6b5557; }
-  main { max-width:960px; margin:0 auto; padding:0 16px 48px; }
-  .event { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center;
-            padding:24px; margin:0 0 20px; background:#fff; border:2px solid var(--wine); border-radius:14px; }
+  /* Each event is a full-width row; its background matches the invite's own background */
+  .event { --bg:#fff; --fg:var(--wine); --btn-bg:var(--wine); --btn-fg:#fff; background:var(--bg); }
+  .event.mehndi    { --bg:#f9f2e0; }
+  .event.swayamvar { --bg:#420101; --fg:var(--gold); --btn-bg:var(--gold); --btn-fg:#420101; }
+  .event.nikkah    { --bg:#fffbf2; }
+  .event.walima    { --bg:#4e0518; --fg:#fbe9ec; --btn-bg:#fbe9ec; --btn-fg:#4e0518; }
+  .row { max-width:1040px; margin:0 auto; padding:48px 24px; display:grid;
+         grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
   .event.flip .pic { order:2; }
-  h2 { margin:0 0 12px; color:var(--wine); font-weight:normal; font-size:1.6rem; }
-  .ph { display:flex; align-items:center; justify-content:center; border:2px dashed #c9a3a8;
-         border-radius:10px; color:#a07c80; font-family:sans-serif; font-size:.9rem; background:#fdf3f4; }
-  .photo { display:block; width:100%; height:auto; border-radius:10px; }
-  .link { display:flex; flex-direction:column; align-items:center; gap:16px; }
-  .btn { display:block; width:100%; text-align:center; padding:16px; border-radius:10px;
-          background:var(--wine); color:#fff; text-decoration:none; font-size:1.1rem; }
-  .btn:hover { background:#5a000f; }
+  .photo { display:block; width:100%; height:auto; }
+  .link { display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center; }
+  h2 { margin:0; color:var(--fg); font-weight:normal; font-size:clamp(2rem,5vw,3rem); }
+  .btn { display:block; width:100%; max-width:360px; text-align:center; padding:16px; border-radius:10px;
+          background:var(--btn-bg); color:var(--btn-fg); text-decoration:none; font-size:1.15rem; }
+  .btn:hover { filter:brightness(.92); }
   @media (max-width:640px) {
-    .event { grid-template-columns:1fr; }
+    .row { grid-template-columns:1fr; gap:20px; padding:32px 20px; }
     .event.flip .pic { order:0; }
   }
 </style>
@@ -41,40 +43,48 @@
   </h1>
 </header>
 <main>
-  <section class="event">
-    <div class="pic">
-      <h2>Mehndi</h2>
-      <img class="photo" src="images/mehndi.jpg" alt="Mehndi invitation" loading="lazy">
-    </div>
-    <div class="link">
-      <a class="btn" href="https://photos.app.goo.gl/oYvnT2KLUbmA8cuY9" target="_blank" rel="noopener">Upload photos</a>
-    </div>
-  </section>
-  <section class="event flip">
-    <div class="pic">
-      <h2>Swayamvar</h2>
-      <img class="photo" src="images/swayamvar.jpg" alt="Swayamvar invitation" loading="lazy">
-    </div>
-    <div class="link">
-      <a class="btn" href="https://photos.app.goo.gl/qCz21C8GnAZk1B6b7" target="_blank" rel="noopener">Upload photos</a>
+  <section class="event mehndi">
+    <div class="row">
+      <div class="pic">
+        <img class="photo" src="images/mehndi.jpg" alt="Mehndi invitation" loading="lazy">
+      </div>
+      <div class="link">
+        <h2>Mehndi</h2>
+        <a class="btn" href="https://photos.app.goo.gl/oYvnT2KLUbmA8cuY9" target="_blank" rel="noopener">Upload photos</a>
+      </div>
     </div>
   </section>
-  <section class="event">
-    <div class="pic">
-      <h2>Nikkah</h2>
-      <img class="photo" src="images/nikkah.jpg" alt="Nikkah invitation" loading="lazy">
-    </div>
-    <div class="link">
-      <a class="btn" href="https://photos.app.goo.gl/KqBiTptYWYFX6qDk7" target="_blank" rel="noopener">Upload photos</a>
+  <section class="event swayamvar flip">
+    <div class="row">
+      <div class="pic">
+        <img class="photo" src="images/swayamvar.jpg" alt="Swayamvar invitation" loading="lazy">
+      </div>
+      <div class="link">
+        <h2>Swayamvar</h2>
+        <a class="btn" href="https://photos.app.goo.gl/qCz21C8GnAZk1B6b7" target="_blank" rel="noopener">Upload photos</a>
+      </div>
     </div>
   </section>
-  <section class="event flip">
-    <div class="pic">
-      <h2>Walima</h2>
-      <img class="photo" src="images/walima.jpg" alt="Walima invitation" loading="lazy">
+  <section class="event nikkah">
+    <div class="row">
+      <div class="pic">
+        <img class="photo" src="images/nikkah.jpg" alt="Nikkah invitation" loading="lazy">
+      </div>
+      <div class="link">
+        <h2>Nikkah</h2>
+        <a class="btn" href="https://photos.app.goo.gl/KqBiTptYWYFX6qDk7" target="_blank" rel="noopener">Upload photos</a>
+      </div>
     </div>
-    <div class="link">
-      <a class="btn" href="https://photos.app.goo.gl/k8np1pbKjhLjBPSU8" target="_blank" rel="noopener">Upload photos</a>
+  </section>
+  <section class="event walima flip">
+    <div class="row">
+      <div class="pic">
+        <img class="photo" src="images/walima.jpg" alt="Walima invitation" loading="lazy">
+      </div>
+      <div class="link">
+        <h2>Walima</h2>
+        <a class="btn" href="https://photos.app.goo.gl/k8np1pbKjhLjBPSU8" target="_blank" rel="noopener">Upload photos</a>
+      </div>
     </div>
   </section>
 </main>
