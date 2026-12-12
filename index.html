@@ -22,6 +22,16 @@
   .event { --bg:#fff; --fg:var(--wine); --btn-bg:var(--wine); --btn-fg:#fff; background:var(--bg); }
   /* thin divider above every event row (so also under the title), in the gold Swayamvar title color */
   .event { border-top:3px solid #f2c66d; }
+  /* Web: roses fill the page behind the centered sections; each section is outlined in gold */
+  body::before, body::after { content:""; position:fixed; top:0; bottom:0; width:50%; z-index:-1;
+                              background-size:cover; background-repeat:no-repeat; }
+  body::before { left:0;  background-image:url("images/rose-left.jpg");  background-position:right center; }
+  body::after  { right:0; background-image:url("images/rose-right.jpg"); background-position:left center; }
+  body { background:#3b3a2c; }
+  .event { background:transparent; border-top:none; }
+  .row { background:var(--bg); border:3px solid #f2c66d; border-bottom:none; }
+  .event:last-child .row { border-bottom:3px solid #f2c66d; }
+  main { padding-bottom:48px; }
   .event.mehndi    { --bg:#f9f2e0; }
   .event.swayamvar { --bg:#420101; --fg:var(--gold); --btn-bg:var(--gold); --btn-fg:#420101; }
   .event.nikkah    { --bg:#fffbf2; }
@@ -41,7 +51,11 @@
   .btn:hover { filter:brightness(.92); }
   /* Portrait screens (phones): no invites; all four events fit on one screen, title and QR+button alternating sides */
   @media (max-width:640px), (max-aspect-ratio:6/5) {
-    body { height:100vh; height:100svh; display:flex; flex-direction:column; }
+    body { height:100vh; height:100svh; display:flex; flex-direction:column; background:#fffaf8; }
+    body::before, body::after { display:none; }
+    main { padding-bottom:0; }
+    .event { background:var(--bg); border-top:3px solid #f2c66d; }
+    .row, .event:last-child .row { background:none; border:none; }
     main { flex:1; min-height:0; display:flex; flex-direction:column; }
     .event { flex:1; min-height:0; }
     .row, .event.flip .row { height:100%; width:100%; }
