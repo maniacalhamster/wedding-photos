@@ -44,6 +44,7 @@
   .qr { display:block; height:180px; width:auto; border-radius:10px; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
   .btn { font-family:inherit; display:block; width:100%; max-width:360px; text-align:center; padding:6px 16px; border-radius:10px;
           background:var(--btn-bg); color:var(--btn-fg); text-decoration:none; font-size:1.15rem; }
+  .btn { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .btn:hover { filter:brightness(.92); }
   /* Portrait screens (phones): no invites; all four events fit on one screen, title and QR+button alternating sides */
   @media (max-width:640px), (max-aspect-ratio:6/5) {
@@ -78,7 +79,7 @@
         <h2>Mehndi<span class="ph-word"> Photos</span></h2>
         <div class="cta">
           <img class="qr" src="images/qr/mehndi.png" alt="QR code for the Mehndi photo album">
-          <a class="btn" href="https://photos.app.goo.gl/oYvnT2KLUbmA8cuY9" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+          <a class="btn" href="https://photos.app.goo.gl/oYvnT2KLUbmA8cuY9" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
         </div>
       </div>
     </div>
@@ -92,7 +93,7 @@
         <h2>Swayamvar<span class="ph-word"> Photos</span></h2>
         <div class="cta">
           <img class="qr" src="images/qr/swayamvar.png" alt="QR code for the Swayamvar photo album">
-          <a class="btn" href="https://photos.app.goo.gl/qCz21C8GnAZk1B6b7" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+          <a class="btn" href="https://photos.app.goo.gl/qCz21C8GnAZk1B6b7" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
         </div>
       </div>
     </div>
@@ -106,7 +107,7 @@
         <h2>Nikkah<span class="ph-word"> Photos</span></h2>
         <div class="cta">
           <img class="qr" src="images/qr/nikkah.png" alt="QR code for the Nikkah photo album">
-          <a class="btn" href="https://photos.app.goo.gl/KqBiTptYWYFX6qDk7" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+          <a class="btn" href="https://photos.app.goo.gl/KqBiTptYWYFX6qDk7" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
         </div>
       </div>
     </div>
@@ -120,7 +121,7 @@
         <h2>Walima<span class="ph-word"> Photos</span></h2>
         <div class="cta">
           <img class="qr" src="images/qr/walima.png" alt="QR code for the Walima photo album">
-          <a class="btn" href="https://photos.app.goo.gl/k8np1pbKjhLjBPSU8" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+          <a class="btn" href="https://photos.app.goo.gl/k8np1pbKjhLjBPSU8" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
         </div>
       </div>
     </div>
@@ -130,6 +131,22 @@
   // Testing aid: ?w=50 sets the desktop content width to 50% (default 60%)
   var w = new URLSearchParams(location.search).get('w');
   if (w && /^\d{1,3}$/.test(w)) document.documentElement.style.setProperty('--content', w + '%');
+</script>
+<script>
+  // Keep upload buttons on one line: full label if it fits, else "Upload pics", else "Upload"
+  function fitButtons() {
+    document.querySelectorAll('.btn[data-full]').forEach(function (b) {
+      var labels = [b.dataset.full, 'Upload pics', 'Upload'];
+      for (var i = 0; i < labels.length; i++) {
+        b.textContent = labels[i];
+        if (b.scrollWidth <= b.clientWidth) break;
+      }
+    });
+  }
+  window.addEventListener('resize', fitButtons);
+  window.addEventListener('load', fitButtons);
+  if (document.fonts) document.fonts.ready.then(fitButtons);
+  fitButtons();
 </script>
 </body>
 </html>
