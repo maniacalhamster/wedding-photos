@@ -31,7 +31,6 @@
   .event { background:transparent; border-top:none; }
   .row { background:var(--bg); border:3px solid #f2c66d; border-bottom:none; }
   .event:last-child .row { border-bottom:3px solid #f2c66d; }
-  main { padding-bottom:48px; }
   .event.mehndi    { --bg:#f9f2e0; }
   .event.swayamvar { --bg:#420101; --fg:var(--gold); --btn-bg:var(--gold); --btn-fg:#420101; }
   .event.nikkah    { --bg:#fffbf2; }
@@ -53,7 +52,6 @@
   @media (max-width:640px), (max-aspect-ratio:6/5) {
     body { height:100vh; height:100svh; display:flex; flex-direction:column; background:#fffaf8; }
     body::before, body::after { display:none; }
-    main { padding-bottom:0; }
     .event { background:var(--bg); border-top:3px solid #f2c66d; }
     .row, .event:last-child .row { background:none; border:none; }
     main { flex:1; min-height:0; display:flex; flex-direction:column; }
