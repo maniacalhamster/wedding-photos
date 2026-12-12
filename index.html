@@ -46,6 +46,18 @@
           background:var(--btn-bg); color:var(--btn-fg); text-decoration:none; font-size:1.15rem; }
   .btn { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .btn:hover { filter:brightness(.92); }
+  /* Upload confirmation pop-up */
+  dialog.confirm { border:none; padding:0; border-radius:16px; width:min(520px,92vw); max-height:92svh;
+                   background:var(--bg,#fff); color:var(--fg,#760014); box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  dialog.confirm::backdrop { background:rgba(20,10,10,.55); }
+  .confirm-inner { display:flex; flex-direction:column; gap:14px; padding:24px; text-align:center; }
+  .confirm h3 { margin:0; font-weight:normal; font-size:2rem; color:var(--fg); }
+  .confirm .when, .confirm .where { margin:0; font-size:1.1rem; line-height:1.4; }
+  .confirm iframe { width:100%; height:min(260px,32svh); border:0; border-radius:10px; }
+  .confirm .actions { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .confirm .actions a, .confirm .actions button { font:inherit; font-size:1.05rem; padding:8px 18px; border-radius:10px; cursor:pointer; text-decoration:none; }
+  .confirm .go { background:var(--btn-bg); color:var(--btn-fg); border:2px solid var(--btn-bg); }
+  .confirm .back { background:transparent; color:var(--fg); border:2px solid currentColor; }
   /* Portrait screens (phones): no invites; all four events fit on one screen, title and QR+button alternating sides */
   @media (max-width:640px), (max-aspect-ratio:6/5) {
     body { height:100vh; height:100svh; display:flex; flex-direction:column; background:#fffaf8; }
@@ -79,7 +91,7 @@
         <h2>Mehndi<span class="ph-word"> Photos</span></h2>
         <div class="cta">
           <img class="qr" src="images/qr/mehndi.png" alt="QR code for the Mehndi photo album">
-          <a class="btn" href="https://photos.app.goo.gl/oYvnT2KLUbmA8cuY9" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
+          <a class="btn" data-event="mehndi" href="https://photos.app.goo.gl/oYvnT2KLUbmA8cuY9" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
         </div>
       </div>
     </div>
@@ -93,7 +105,7 @@
         <h2>Swayamvar<span class="ph-word"> Photos</span></h2>
         <div class="cta">
           <img class="qr" src="images/qr/swayamvar.png" alt="QR code for the Swayamvar photo album">
-          <a class="btn" href="https://photos.app.goo.gl/qCz21C8GnAZk1B6b7" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
+          <a class="btn" data-event="swayamvar" href="https://photos.app.goo.gl/qCz21C8GnAZk1B6b7" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
         </div>
       </div>
     </div>
@@ -107,7 +119,7 @@
         <h2>Nikkah<span class="ph-word"> Photos</span></h2>
         <div class="cta">
           <img class="qr" src="images/qr/nikkah.png" alt="QR code for the Nikkah photo album">
-          <a class="btn" href="https://photos.app.goo.gl/KqBiTptYWYFX6qDk7" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
+          <a class="btn" data-event="nikkah" href="https://photos.app.goo.gl/KqBiTptYWYFX6qDk7" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
         </div>
       </div>
     </div>
@@ -121,12 +133,56 @@
         <h2>Walima<span class="ph-word"> Photos</span></h2>
         <div class="cta">
           <img class="qr" src="images/qr/walima.png" alt="QR code for the Walima photo album">
-          <a class="btn" href="https://photos.app.goo.gl/k8np1pbKjhLjBPSU8" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
+          <a class="btn" data-event="walima" href="https://photos.app.goo.gl/k8np1pbKjhLjBPSU8" target="_blank" rel="noopener" data-full="Upload photos &amp; videos">Upload photos &amp; videos</a>
         </div>
       </div>
     </div>
   </section>
 </main>
+<dialog class="confirm" id="confirm" aria-labelledby="confirm-title">
+  <div class="confirm-inner">
+    <h3 id="confirm-title"></h3>
+    <p class="when"></p>
+    <p class="where"></p>
+    <iframe class="map" title="Map of the event location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="actions">
+      <button type="button" class="back">Back</button>
+      <a class="go" target="_blank" rel="noopener">Continue to upload</a>
+    </div>
+  </div>
+</dialog>
+<script>
+  // Event details shown in the pop-up before opening each album
+  var EVENTS = {
+    mehndi:    { title: "Mehndi Night", when: "Tuesday, December 22, 2026 at 1:00 PM",      where: "6593 Harrow St, Eastvale, CA 91752" },
+    swayamvar: { title: "Swayamvar",    when: "Wednesday, December 23, 2026 at 3:00 PM",    where: "6593 Harrow St, Eastvale, CA 91752" },
+    nikkah:    { title: "Nikkah",       when: "[DATE &amp; TIME]",                          where: "" },
+    walima:    { title: "Walima",       when: "[DATE &amp; TIME]",                          where: "" }
+  };
+  (function () {
+    var dlg = document.getElementById('confirm');
+    if (!dlg || !dlg.showModal) return;            // old browsers: buttons just open the album
+    dlg.querySelector('.back').addEventListener('click', function () { dlg.close(); });
+    dlg.querySelector('.go').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    document.querySelectorAll('.btn[data-event]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        var key = b.dataset.event, ev = EVENTS[key];
+        if (!ev) return;
+        e.preventDefault();
+        var cs = getComputedStyle(b.closest('.event'));
+        ['--bg','--fg','--btn-bg','--btn-fg'].forEach(function (v) { dlg.style.setProperty(v, cs.getPropertyValue(v)); });
+        dlg.querySelector('h3').textContent = ev.title;
+        dlg.querySelector('.when').innerHTML = ev.when;
+        var where = dlg.querySelector('.where'), map = dlg.querySelector('.map');
+        where.textContent = ev.where; where.hidden = !ev.where; map.hidden = !ev.where;
+        if (ev.where) map.src = 'https://www.google.com/maps?q=' + encodeURIComponent(ev.where) + '&output=embed';
+        dlg.querySelector('.go').href = b.href;
+        dlg.showModal();
+      });
+    });
+  })();
+</script>
 <script>
   // Testing aid: ?w=50 sets the desktop content width to 50% (default 60%)
   var w = new URLSearchParams(location.search).get('w');
