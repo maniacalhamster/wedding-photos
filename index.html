@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akiva and Hamza's Wedding Photos 2026</title>
+<style>
+  :root { --wine:#760014; --bg:#fffaf8; --ink:#2b1a1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif; }
+  header { text-align:center; padding:40px 20px 24px; }
+  h1 { margin:0; color:var(--wine); font-weight:normal; font-size:clamp(1.8rem,5vw,2.8rem); }
+  header p { margin:10px 0 0; color:#6b5557; }
+  main { max-width:960px; margin:0 auto; padding:0 16px 48px; }
+  .event { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:center;
+            padding:24px; margin:0 0 20px; background:#fff; border:2px solid var(--wine); border-radius:14px; }
+  .event.flip .pic { order:2; }
+  h2 { margin:0 0 12px; color:var(--wine); font-weight:normal; font-size:1.6rem; }
+  .ph { display:flex; align-items:center; justify-content:center; border:2px dashed #c9a3a8;
+         border-radius:10px; color:#a07c80; font-family:sans-serif; font-size:.9rem; background:#fdf3f4; }
+  .photo { aspect-ratio:4/3; }
+  .link { display:flex; flex-direction:column; align-items:center; gap:16px; }
+  .qr { width:min(180px,60%); aspect-ratio:1; }
+  .btn { display:block; width:100%; text-align:center; padding:16px; border-radius:10px;
+          background:var(--wine); color:#fff; text-decoration:none; font-size:1.1rem; }
+  .btn:hover { background:#5a000f; }
+  @media (max-width:640px) {
+    .event { grid-template-columns:1fr; }
+    .event.flip .pic { order:0; }
+    .qr { display:none; }  /* guests are already on their phone */
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Akiva and Hamza's Wedding Photos 2026</h1>
+  <p>Pick the event you're at and upload your pictures.</p>
+</header>
+<main>
+  <section class="event">
+    <div class="pic">
+      <h2>Event A</h2>
+      <div class="ph photo">Photo placeholder</div>
+    </div>
+    <div class="link">
+      <a class="btn" href="#event-a">Upload photos for Event A</a>
+      <div class="ph qr">QR placeholder</div>
+    </div>
+  </section>
+  <section class="event flip">
+    <div class="pic">
+      <h2>Event B</h2>
+      <div class="ph photo">Photo placeholder</div>
+    </div>
+    <div class="link">
+      <a class="btn" href="#event-b">Upload photos for Event B</a>
+      <div class="ph qr">QR placeholder</div>
+    </div>
+  </section>
+  <section class="event">
+    <div class="pic">
+      <h2>Event C</h2>
+      <div class="ph photo">Photo placeholder</div>
+    </div>
+    <div class="link">
+      <a class="btn" href="#event-c">Upload photos for Event C</a>
+      <div class="ph qr">QR placeholder</div>
+    </div>
+  </section>
+  <section class="event flip">
+    <div class="pic">
+      <h2>Event D</h2>
+      <div class="ph photo">Photo placeholder</div>
+    </div>
+    <div class="link">
+      <a class="btn" href="#event-d">Upload photos for Event D</a>
+      <div class="ph qr">QR placeholder</div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
