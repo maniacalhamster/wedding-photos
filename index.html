@@ -13,7 +13,7 @@
   body { margin:0; background:#fffaf8; color:var(--ink); font-family:"Sorts Mill Goudy",Georgia,"Times New Roman",serif; }
   header { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
            text-align:center; padding:20px 20px 16px; color:#fdf8ee;
-           background:url("images/hero.jpg") center/cover no-repeat; }
+           background:url("https://video-public.canva.com/VAG1JHyKFOQ/p/ol9567_o0o.jpg") center/cover no-repeat, url("images/hero.jpg") center/cover no-repeat; }
   header::before { content:""; position:absolute; inset:0; background:rgba(40,30,20,.18); }
   h1 { position:relative; margin:0; font-weight:normal; font-family:"Pinyon Script",cursive;
        font-size:clamp(2.2rem,5.5vw,3.4rem); line-height:1.15; text-shadow:0 2px 14px rgba(0,0,0,.4); }
@@ -22,15 +22,6 @@
   .event { --bg:#fff; --fg:var(--wine); --btn-bg:var(--wine); --btn-fg:#fff; background:var(--bg); }
   /* thin divider above every event row (so also under the title), in the gold Swayamvar title color */
   .event { border-top:3px solid #f2c66d; }
-  /* Web: roses fill the page behind the centered sections; each section is outlined in gold */
-  body::before, body::after { content:""; position:fixed; top:0; bottom:0; width:calc((100% - var(--content)) / 2 + 4px); z-index:-1;
-                              background-size:cover; background-repeat:no-repeat; }
-  body::before { left:0;  background-image:url("images/rose-left.jpg");  background-position:center; }
-  body::after  { right:0; background-image:url("images/rose-right.jpg"); background-position:center; }
-  body { background:#3b3a2c; }
-  .event { background:transparent; border-top:none; }
-  .row { background:var(--bg); border:3px solid #f2c66d; border-bottom:none; }
-  .event:last-child .row { border-bottom:3px solid #f2c66d; }
   .event.mehndi    { --bg:#f9f2e0; }
   .event.swayamvar { --bg:#420101; --fg:var(--gold); --btn-bg:var(--gold); --btn-fg:#420101; }
   .event.nikkah    { --bg:#fffbf2; }
@@ -51,9 +42,6 @@
   /* Portrait screens (phones): no invites; all four events fit on one screen, title and QR+button alternating sides */
   @media (max-width:640px), (max-aspect-ratio:6/5) {
     body { height:100vh; height:100svh; display:flex; flex-direction:column; background:#fffaf8; }
-    body::before, body::after { display:none; }
-    .event { background:var(--bg); border-top:3px solid #f2c66d; }
-    .row, .event:last-child .row { background:none; border:none; }
     main { flex:1; min-height:0; display:flex; flex-direction:column; }
     .event { flex:1; min-height:0; }
     .row, .event.flip .row { height:100%; width:100%; }
