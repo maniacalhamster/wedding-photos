@@ -16,25 +16,25 @@
   .event.swayamvar { --bg:#420101; --fg:var(--gold); --btn-bg:var(--gold); --btn-fg:#420101; }
   .event.nikkah    { --bg:#fffbf2; }
   .event.walima    { --bg:#4e0518; --fg:#fbe9ec; --btn-bg:#fbe9ec; --btn-fg:#4e0518; }
-  .row { max-width:1040px; margin:0 auto; padding:48px 24px; display:grid;
-         grid-template-columns:1fr 1fr; gap:48px; align-items:stretch; }
-  .event.flip .pic { order:2; }
-  .photo { display:block; width:100%; height:auto; }
-  .link { display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:24px; text-align:center; padding:12px 0; }
+  /* Every row is the same height; the invite fills that height edge to edge and its width follows */
+  .row { --h:680px; height:var(--h); display:flex; align-items:stretch; }
+  .event.flip .row { flex-direction:row-reverse; }
+  .pic { flex:none; height:100%; }
+  .photo { display:block; height:100%; width:auto; }
+  .link { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+          gap:24px; text-align:center; padding:48px 24px; }
   h2 { margin:0; color:var(--fg); font-weight:normal; font-size:clamp(2rem,5vw,3rem); }
   .qr { display:block; width:min(240px,70%); height:auto; border-radius:12px; }
   .btn { display:block; width:100%; max-width:360px; text-align:center; padding:16px; border-radius:10px;
           background:var(--btn-bg); color:var(--btn-fg); text-decoration:none; font-size:1.15rem; }
   .btn:hover { filter:brightness(.92); }
   @media (max-width:640px) {
-    .row { grid-template-columns:1fr; gap:20px; padding:32px 20px; }
-    .event.flip .pic { order:0; }
-    .qr { width:min(200px,60%); }
-    .row { display:flex; flex-direction:column; }
+    .row, .event.flip .row { --h:auto; flex-direction:column; align-items:center; }
     .link { display:contents; }
-    .link h2 { order:-1; text-align:center; }
-    .qr, .btn { align-self:center; }
-    .pic { width:100%; }
+    .link h2 { order:-1; padding:32px 20px 20px; }
+    .pic { height:min(560px,135vw); }
+    .qr { width:min(200px,60%); margin-top:24px; }
+    .btn { width:calc(100% - 40px); margin:20px 0 32px; }
   }
 </style>
 </head>
