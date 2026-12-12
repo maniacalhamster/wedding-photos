@@ -16,25 +16,28 @@
   .event.swayamvar { --bg:#420101; --fg:var(--gold); --btn-bg:var(--gold); --btn-fg:#420101; }
   .event.nikkah    { --bg:#fffbf2; }
   .event.walima    { --bg:#4e0518; --fg:#fbe9ec; --btn-bg:#fbe9ec; --btn-fg:#4e0518; }
-  /* Every row is the same height; the invite fills that height edge to edge and its width follows */
-  .row { --h:680px; height:var(--h); display:flex; align-items:stretch; }
+  /* Every row is one screen tall; the invite fills that height edge to edge and its width follows */
+  .row { height:100vh; height:100svh; min-height:480px; display:flex; align-items:stretch; }
   .event.flip .row { flex-direction:row-reverse; }
-  .pic { flex:none; height:100%; }
-  .photo { display:block; height:100%; width:auto; }
-  .link { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
-          gap:24px; text-align:center; padding:48px 24px; }
+  .pic { flex:none; height:100%; max-width:55%; }
+  .photo { display:block; height:100%; width:auto; max-width:100%; object-fit:contain; }
+  .link { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+          gap:24px; text-align:center; padding:6vh 24px; }
+  .cta { display:flex; flex-direction:column; align-items:center; gap:16px; width:100%; }
   h2 { margin:0; color:var(--fg); font-weight:normal; font-size:clamp(2rem,5vw,3rem); }
-  .qr { display:block; width:min(240px,70%); height:auto; border-radius:12px; }
+  .qr { display:block; width:min(240px,70%,28vh); height:auto; border-radius:12px; }
   .btn { display:block; width:100%; max-width:360px; text-align:center; padding:16px; border-radius:10px;
           background:var(--btn-bg); color:var(--btn-fg); text-decoration:none; font-size:1.15rem; }
   .btn:hover { filter:brightness(.92); }
   @media (max-width:640px) {
-    .row, .event.flip .row { --h:auto; flex-direction:column; align-items:center; }
+    .row, .event.flip .row { flex-direction:column; min-height:560px; }
     .link { display:contents; }
-    .link h2 { order:-1; padding:32px 20px 20px; }
-    .pic { height:min(560px,135vw); }
-    .qr { width:min(200px,60%); margin-top:24px; }
-    .btn { width:calc(100% - 40px); margin:20px 0 32px; }
+    .link h2 { order:-1; padding:3svh 16px 2svh; font-size:2rem; }
+    .pic { flex:1 1 0; min-height:0; max-width:100%; height:auto; align-self:center; }
+    .photo { height:100%; width:auto; margin:0 auto; }
+    .cta { padding:2svh 20px 3svh; gap:12px; }
+    .qr { width:min(180px,20svh); }
+    .btn { max-width:none; }
   }
 </style>
 </head>
@@ -57,8 +60,10 @@
       </div>
       <div class="link">
         <h2>Mehndi Photos</h2>
-        <img class="qr" src="images/qr/mehndi.png" alt="QR code for the Mehndi photo album">
-        <a class="btn" href="https://photos.app.goo.gl/oYvnT2KLUbmA8cuY9" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+        <div class="cta">
+          <img class="qr" src="images/qr/mehndi.png" alt="QR code for the Mehndi photo album">
+          <a class="btn" href="https://photos.app.goo.gl/oYvnT2KLUbmA8cuY9" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+        </div>
       </div>
     </div>
   </section>
@@ -69,8 +74,10 @@
       </div>
       <div class="link">
         <h2>Swayamvar Photos</h2>
-        <img class="qr" src="images/qr/swayamvar.png" alt="QR code for the Swayamvar photo album">
-        <a class="btn" href="https://photos.app.goo.gl/qCz21C8GnAZk1B6b7" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+        <div class="cta">
+          <img class="qr" src="images/qr/swayamvar.png" alt="QR code for the Swayamvar photo album">
+          <a class="btn" href="https://photos.app.goo.gl/qCz21C8GnAZk1B6b7" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+        </div>
       </div>
     </div>
   </section>
@@ -81,8 +88,10 @@
       </div>
       <div class="link">
         <h2>Nikkah Photos</h2>
-        <img class="qr" src="images/qr/nikkah.png" alt="QR code for the Nikkah photo album">
-        <a class="btn" href="https://photos.app.goo.gl/KqBiTptYWYFX6qDk7" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+        <div class="cta">
+          <img class="qr" src="images/qr/nikkah.png" alt="QR code for the Nikkah photo album">
+          <a class="btn" href="https://photos.app.goo.gl/KqBiTptYWYFX6qDk7" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+        </div>
       </div>
     </div>
   </section>
@@ -93,8 +102,10 @@
       </div>
       <div class="link">
         <h2>Walima Photos</h2>
-        <img class="qr" src="images/qr/walima.png" alt="QR code for the Walima photo album">
-        <a class="btn" href="https://photos.app.goo.gl/k8np1pbKjhLjBPSU8" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+        <div class="cta">
+          <img class="qr" src="images/qr/walima.png" alt="QR code for the Walima photo album">
+          <a class="btn" href="https://photos.app.goo.gl/k8np1pbKjhLjBPSU8" target="_blank" rel="noopener">Upload photos &amp; videos</a>
+        </div>
       </div>
     </div>
   </section>
